@@ -1,0 +1,68 @@
+# Low-memory E3 fallback: teacher/student batch=4/8, changes original settings.
+extends: base
+data_root: data/TinyAgri
+models_dir: models/team_gpu_updated_lowmem
+output_dir: results/team_gpu_updated_lowmem
+seed: 98
+input_shape:
+- 60
+- 80
+- 3
+early_stopping: true
+patience: 20
+optimizer: adamw
+lr_scheduler: plateau
+lr_plateau_patience: 10
+lr_plateau_factor: 0.2
+min_lr: 1.0e-06
+learning_rate: 0.001
+augment: true
+epochs: 200
+nanou:
+  filters:
+  - 4
+  - 8
+  - 16
+  bottleneck: 16
+  decoder_filters:
+  - 16
+  - 8
+  - 4
+  batch_size: 8
+  weight_decay: 0.0001
+  use_distillation: true
+  teacher_model_name: bu_net
+  teacher_weights: models/team_gpu_updated_lowmem/bu_net.h5
+  qat_enabled: true
+  track_redundancy: true
+  redundancy_layers:
+  - enc1a_dw
+  - bottleneck_a_dw
+  - dec2_conv_b_pw
+  alpha: 0.3
+  temperature: 0.7
+  tversky_weight: 0.7
+  tversky_alpha: 0.8
+  tversky_beta: 0.2
+  augment_params:
+    flip_prob: 0.0
+    max_rotation_deg: 0.0
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.05
+bu_net:
+  filters:
+  - 64
+  - 128
+  - 256
+  - 512
+  - 1024
+  bottleneck: 1024
+  decoder_filters:
+  - 512
+  - 256
+  - 128
+  - 64
+  batch_size: 4
+  weight_decay: 0.005
