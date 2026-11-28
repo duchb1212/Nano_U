@@ -1,0 +1,50 @@
+alpha: 0.3
+augment: true
+augment_params: {}
+batch_size: 4
+bottleneck: 1024
+data_root: data/TinyAgri
+decoder_filters:
+- 512
+- 256
+- 128
+- 64
+early_stopping: true
+epochs: 200
+filters:
+- 64
+- 128
+- 256
+- 512
+- 1024
+input_shape:
+- 60
+- 80
+- 3
+learning_rate: 0.001
+lr_plateau_factor: 0.2
+lr_plateau_patience: 10
+lr_scheduler: plateau
+min_lr: 1.0e-06
+model_name: bu_net
+models_dir: models/team_gpu_paper_lowmem
+optimizer: adamw
+output_dir: results/team_gpu_paper_lowmem
+patience: 20
+qat_enabled: true
+redundancy_every_epochs: 10
+redundancy_layers:
+- enc1a_dw
+- enc1a_pw
+seed: 98
+t_scale: squared
+teacher_model_name: bu_net
+teacher_weights: null
+temperature: 4.0
+tensorboard: false
+track_redundancy: false
+tversky_alpha: 0.7
+tversky_beta: 0.3
+tversky_weight: 0.0
+use_distillation: false
+weight_decay: 0.005

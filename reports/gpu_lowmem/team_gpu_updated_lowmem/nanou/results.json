@@ -1,0 +1,17 @@
+{
+  "final_metrics": {
+    "loss": 0.058656129986047745,
+    "student_loss": 0.078978031873703,
+    "distillation_loss": 0.011238369159400463,
+    "binary_iou": 0.9068902730941772,
+    "val_loss": 0.06865428388118744,
+    "val_student_loss": 0.09332669526338577,
+    "val_distillation_loss": 0.011085305362939835,
+    "val_binary_iou": 0.896777868270874,
+    "lr": 8.000000889296643e-06
+  },
+  "model_path": "models/team_gpu_updated_lowmem/nanou.h5",
+  "model_name": "nanou",
+  "experiment_dir": "results/team_gpu_updated_lowmem/nanou",
+  "qat_applied": true
+}

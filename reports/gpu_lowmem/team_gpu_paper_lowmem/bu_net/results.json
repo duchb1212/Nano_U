@@ -1,0 +1,13 @@
+{
+  "final_metrics": {
+    "loss": 0.05863499268889427,
+    "binary_iou": 0.9541037082672119,
+    "val_loss": 0.08969266712665558,
+    "val_binary_iou": 0.9328978061676025,
+    "lr": 4.0000002627493814e-05
+  },
+  "model_path": "models/team_gpu_paper_lowmem/bu_net.h5",
+  "model_name": "bu_net",
+  "experiment_dir": "results/team_gpu_paper_lowmem/bu_net",
+  "qat_applied": false
+}
